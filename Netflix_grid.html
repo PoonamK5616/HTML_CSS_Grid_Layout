@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Netflix Grid</title>
+  <style>
+    body {
+      background: #111827;
+      color: white;
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .movie {
+      height: 250px;
+      background: #374151;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Netflix – Trending Now</h2>
+
+<div class="movies">
+  <div class="movie"></div>
+  <div class="movie"></div>
+  <div class="movie"></div>
+  <div class="movie"></div>
+  <div class="movie"></div>
+  <div class="movie"></div>
+</div>
+
+</body>
+</html>

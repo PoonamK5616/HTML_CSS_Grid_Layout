@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YouTube Grid</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f9fafb;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 15px;
+    }
+
+    .video {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .thumb {
+      height: 150px;
+      background: #d1d5db;
+    }
+
+    .info {
+      padding: 10px;
+    }
+
+    .title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .channel {
+      font-size: 14px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>YouTube – Recommended</h2>
+
+<div class="videos">
+  <div class="video"><div class="thumb"></div><div class="info"><div class="title">CSS Grid Tutorial</div><div class="channel">Code Academy</div></div></div>
+  <div class="video"><div class="thumb"></div><div class="info"><div class="title">HTML Basics</div><div class="channel">Web Dev</div></div></div>
+  <div class="video"><div class="thumb"></div><div class="info"><div class="title">JavaScript Crash Course</div><div class="channel">Tech Guru</div></div></div>
+  <div class="video"><div class="thumb"></div><div class="info"><div class="title">Frontend Roadmap</div><div class="channel">Learn Fast</div></div></div>
+</div>
+
+</body>
+</html>

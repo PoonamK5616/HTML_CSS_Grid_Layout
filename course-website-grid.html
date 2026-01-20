@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Course Layout</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #ffffff;
+      margin: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      min-height: 100vh;
+    }
+
+    .menu {
+      background: #312e81;
+      color: white;
+      padding: 20px;
+    }
+
+    .main {
+      padding: 20px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .course {
+      background: #e0e7ff;
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+  <div class="menu">
+    <h3>University LMS</h3>
+    <p>Courses</p>
+    <p>Exams</p>
+    <p>Results</p>
+  </div>
+
+  <div class="main">
+    <h2>Available Courses</h2>
+
+    <div class="courses">
+      <div class="course">Computer Science</div>
+      <div class="course">Mathematics</div>
+      <div class="course">Physics</div>
+      <div class="course">Chemistry</div>
+      <div class="course">Biology</div>
+      <div class="course">Economics</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

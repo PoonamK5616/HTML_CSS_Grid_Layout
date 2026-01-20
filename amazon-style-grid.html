@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Grid</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f4f6;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #111827;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .price {
+      color: #b45309;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Today's Deals</h2>
+
+<div class="products">
+  <div class="product">Laptop<br><span class="price">₹55,000</span></div>
+  <div class="product">Headphones<br><span class="price">₹2,999</span></div>
+  <div class="product">Smart Watch<br><span class="price">₹4,499</span></div>
+  <div class="product">Mobile Phone<br><span class="price">₹18,999</span></div>
+  <div class="product">Camera<br><span class="price">₹35,000</span></div>
+  <div class="product">Keyboard<br><span class="price">₹799</span></div>
+</div>
+
+</body>
+</html>

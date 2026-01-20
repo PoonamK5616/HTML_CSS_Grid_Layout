@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WhatsApp Web</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #e5ddd5;
+      margin: 0;
+      height: 100vh;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: 100vh;
+    }
+
+    .contacts {
+      background: #ffffff;
+      padding: 10px;
+    }
+
+    .chat {
+      display: flex;
+      flex-direction: column;
+      background: #f0f2f5;
+    }
+
+    .header {
+      padding: 15px;
+      background: #075e54;
+      color: white;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 15px;
+    }
+
+    .input {
+      padding: 10px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="contacts">
+    <p>Student Group</p>
+    <p>Class Teacher</p>
+    <p>Project Team</p>
+  </div>
+
+  <div class="chat">
+    <div class="header">Class Group</div>
+    <div class="messages">Messages appear here...</div>
+    <div class="input">Type a message</div>
+  </div>
+</div>
+
+</body>
+</html>

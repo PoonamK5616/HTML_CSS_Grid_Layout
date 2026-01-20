@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard - CSS Grid</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f1f5f9;
+      padding: 20px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: 80px 1fr 60px;
+      grid-template-areas:
+        "header header"
+        "sidebar content"
+        "footer footer";
+      gap: 12px;
+    }
+
+    .header {
+      grid-area: header;
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: #10b981;
+      color: white;
+      padding: 20px;
+    }
+
+    .content {
+      grid-area: content;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .footer {
+      grid-area: footer;
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Student Dashboard (CSS Grid)</h2>
+
+<div class="dashboard">
+  <div class="header">📘 Student Learning Portal</div>
+
+  <div class="sidebar">
+    <p>Dashboard</p>
+    <p>My Courses</p>
+    <p>Assignments</p>
+    <p>Profile</p>
+  </div>
+
+  <div class="content">
+    <div class="card">HTML Progress</div>
+    <div class="card">CSS Progress</div>
+    <div class="card">JavaScript Progress</div>
+    <div class="card">Upcoming Test</div>
+  </div>
+
+  <div class="footer">© 2026 Student Portal</div>
+</div>
+
+</body>
+</html>
