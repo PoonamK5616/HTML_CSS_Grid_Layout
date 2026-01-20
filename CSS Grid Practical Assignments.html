@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Grid Practical Assignments - Reference</title>
+  <style>
+    /* =================== GLOBAL STYLES =================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #2563eb;
+    }
+
+    section {
+      margin-bottom: 60px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    /* =================== ASSIGNMENT 1: GOOGLE-STYLE SEARCH =================== */
+    .google-grid {
+      display: grid;
+      grid-template-rows: 70px 1fr 60px;
+      height: 300px;
+      gap: 10px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .google-grid .top {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 0 15px;
+      font-size: 14px;
+    }
+
+    .google-grid .top div {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .google-grid .top div:hover {
+      color: #2563eb;
+    }
+
+    .google-grid .center {
+      display: grid;
+      place-items: center;
+      gap: 15px;
+    }
+
+    .google-grid .search-box {
+      display: flex;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s;
+    }
+
+    .google-grid .search-box input {
+      flex: 1;
+      padding: 10px 20px;
+      border: none;
+      outline: none;
+    }
+
+    .google-grid .search-box button {
+      padding: 10px 25px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .google-grid .search-box button:hover {
+      background: #1d4ed8;
+    }
+
+    .google-grid .footer {
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    /* =================== ASSIGNMENT 2: AMAZON-STYLE PRODUCT GRID =================== */
+    .amazon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .amazon-grid .product {
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .amazon-grid .highlight {
+      grid-column: span 2;
+      background: #2563eb;
+      color: white;
+    }
+
+    /* =================== ASSIGNMENT 3: INSTAGRAM-STYLE PROFILE GRID =================== */
+    .instagram-profile {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .instagram-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .instagram-photos img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* =================== ASSIGNMENT 4: YOUTUBE-STYLE VIDEO GRID =================== */
+    .youtube-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .youtube-card {
+      display: grid;
+      gap: 8px;
+    }
+
+    .youtube-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    /* =================== ASSIGNMENT 5: NETFLIX-STYLE MOVIE LAYOUT =================== */
+    .netflix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .netflix-grid .highlight {
+      grid-column: span 2;
+    }
+
+    .netflix-grid img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    /* =================== ASSIGNMENT 6: SPOTIFY-STYLE PLAYLIST GRID =================== */
+    .spotify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+    }
+
+    .spotify-card {
+      display: grid;
+      gap: 8px;
+      text-align: center;
+      background: #f3f4f6;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    /* =================== ASSIGNMENT 7: WHATSAPP WEB-STYLE LAYOUT =================== */
+    .whatsapp-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      height: 300px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .whatsapp-sidebar {
+      background: #f1f5f9;
+      padding: 10px;
+    }
+
+    .whatsapp-chat {
+      display: grid;
+      grid-template-rows: 50px 1fr 50px;
+      padding: 10px;
+    }
+
+    .whatsapp-messages {
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    /* =================== ASSIGNMENT 8: ADMIN DASHBOARD (12-COLUMN) =================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 15px;
+    }
+
+    .dashboard-card {
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* =================== ASSIGNMENT 9: GRID COMPARISON =================== */
+    .comparison-px {
+      display: grid;
+      grid-template-columns: 100px 100px 100px;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .comparison-fr {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .comparison-box {
+      background: #e2e8f0;
+      padding: 20px;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    /* =================== ASSIGNMENT 10: GRID CREATIVITY CHALLENGE =================== */
+    .creativity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .creativity-card {
+      background: #f3f4f6;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- =================== ASSIGNMENT 1 =================== -->
+<section>
+  <h2>Assignment 1: Google-Style Search</h2>
+  <div class="google-grid">
+    <div class="top">
+      <div class="logo">MySearch</div>
+      <div>Gmail</div>
+      <div>Images</div>
+      <div>Sign In</div>
+    </div>
+    <div class="center">
+      <h1>MySearch</h1>
+      <div class="search-box">
+        <input type="text" placeholder="Search or type URL">
+        <button>Search</button>
+      </div>
+    </div>
+    <div class="footer">India</div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 2 =================== -->
+<section>
+  <h2>Assignment 2: Amazon-Style Product Grid</h2>
+  <div class="amazon-grid">
+    <div class="product">Laptop<br>₹55,000</div>
+    <div class="product highlight">Smartphone<br>₹18,999</div>
+    <div class="product">Headphones<br>₹2,999</div>
+    <div class="product">Camera<br>₹35,000</div>
+    <div class="product">Keyboard<br>₹799</div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 3 =================== -->
+<section>
+  <h2>Assignment 3: Instagram-Style Profile</h2>
+  <div class="instagram-profile">
+    <img src="https://via.placeholder.com/120" alt="Profile">
+    <div>
+      <h3>John Doe</h3>
+      <p>500 posts • 1.2k followers • 180 following</p>
+    </div>
+  </div>
+  <div class="instagram-photos">
+    <img src="https://via.placeholder.com/150" alt="Photo1">
+    <img src="https://via.placeholder.com/150" alt="Photo2">
+    <img src="https://via.placeholder.com/150" alt="Photo3">
+    <img src="https://via.placeholder.com/150" alt="Photo4">
+    <img src="https://via.placeholder.com/150" alt="Photo5">
+    <img src="https://via.placeholder.com/150" alt="Photo6">
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 4 =================== -->
+<section>
+  <h2>Assignment 4: YouTube-Style Video Grid</h2>
+  <div class="youtube-grid">
+    <div class="youtube-card"><img src="https://via.placeholder.com/200x120" alt="Video1"><p>Video 1</p></div>
+    <div class="youtube-card"><img src="https://via.placeholder.com/200x120" alt="Video2"><p>Video 2</p></div>
+    <div class="youtube-card"><img src="https://via.placeholder.com/200x120" alt="Video3"><p>Video 3</p></div>
+    <div class="youtube-card"><img src="https://via.placeholder.com/200x120" alt="Video4"><p>Video 4</p></div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 5 =================== -->
+<section>
+  <h2>Assignment 5: Netflix-Style Movie Layout</h2>
+  <div class="netflix-grid">
+    <img src="https://via.placeholder.com/120x180" alt="Movie1">
+    <img src="https://via.placeholder.com/120x180" alt="Movie2">
+    <img src="https://via.placeholder.com/120x180" alt="Movie3">
+    <img class="highlight" src="https://via.placeholder.com/250x180" alt="Featured Movie">
+    <img src="https://via.placeholder.com/120x180" alt="Movie4">
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 6 =================== -->
+<section>
+  <h2>Assignment 6: Spotify-Style Playlist Grid</h2>
+  <div class="spotify-grid">
+    <div class="spotify-card">Playlist 1</div>
+    <div class="spotify-card">Playlist 2</div>
+    <div class="spotify-card">Playlist 3</div>
+    <div class="spotify-card">Playlist 4</div>
+    <div class="spotify-card">Playlist 5</div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 7 =================== -->
+<section>
+  <h2>Assignment 7: WhatsApp Web-Style Layout</h2>
+  <div class="whatsapp-grid">
+    <div class="whatsapp-sidebar">
+      <p>Contacts</p>
+      <p>Alice</p>
+      <p>Bob</p>
+      <p>Charlie</p>
+    </div>
+    <div class="whatsapp-chat">
+      <div class="whatsapp-header">Chat with Alice</div>
+      <div class="whatsapp-messages">
+        <p>Alice: Hi!</p>
+        <p>You: Hello!</p>
+      </div>
+      <input type="text" placeholder="Type a message">
+    </div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 8 =================== -->
+<section>
+  <h2>Assignment 8: Admin Dashboard (12-Column)</h2>
+  <div class="dashboard-grid">
+    <div class="dashboard-card" style="grid-column: span 3;">Card 1</div>
+    <div class="dashboard-card" style="grid-column: span 6;">Card 2</div>
+    <div class="dashboard-card" style="grid-column: span 3;">Card 3</div>
+    <div class="dashboard-card" style="grid-column: span 4;">Card 4</div>
+    <div class="dashboard-card" style="grid-column: span 4;">Card 5</div>
+    <div class="dashboard-card" style="grid-column: span 4;">Card 6</div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 9 =================== -->
+<section>
+  <h2>Assignment 9: Grid Comparison Task</h2>
+  <p>Fixed-width (px) Grid:</p>
+  <div class="comparison-px">
+    <div class="comparison-box">Box 1</div>
+    <div class="comparison-box">Box 2</div>
+    <div class="comparison-box">Box 3</div>
+  </div>
+  <p>Flexible (fr) Grid:</p>
+  <div class="comparison-fr">
+    <div class="comparison-box">Box 1</div>
+    <div class="comparison-box">Box 2</div>
+    <div class="comparison-box">Box 3</div>
+  </div>
+</section>
+
+<!-- =================== ASSIGNMENT 10 =================== -->
+<section>
+  <h2>Assignment 10: Grid Creativity Challenge</h2>
+  <div class="creativity-grid">
+    <div class="creativity-card">Card 1</div>
+    <div class="creativity-card">Card 2</div>
+    <div class="creativity-card">Card 3</div>
+    <div class="creativity-card">Card 4</div>
+    <div class="creativity-card">Card 5</div>
+    <div class="creativity-card">Card 6</div>
+  </div>
+</section>
+
+</body>
+</html>

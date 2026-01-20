@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Grid Practical Assignments – Gradient & Real Images</title>
+  <style>
+    /* ===================== GLOBAL STYLES ===================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
+      color: #1e293b;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    section {
+      margin-bottom: 60px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #3b82f6;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* ===================== ASSIGNMENT 1 ===================== */
+    .google-grid {
+      display: grid;
+      grid-template-rows: 70px 1fr 60px;
+      gap: 12px;
+      height: 280px;
+    }
+
+    .google-grid .top {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: center;
+      gap: 15px;
+      padding: 0 15px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      color: white;
+      font-weight: bold;
+    }
+
+    .google-grid .center {
+      display: grid;
+      place-items: center;
+      gap: 15px;
+    }
+
+    .google-grid .search-box {
+      display: flex;
+      width: 80%;
+      max-width: 420px;
+      border-radius: 50px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .google-grid .search-box input {
+      flex: 1;
+      padding: 10px 20px;
+      border: none;
+      outline: none;
+    }
+
+    .google-grid .search-box button {
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .google-grid .footer {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+      color: white;
+      font-weight: bold;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* ===================== ASSIGNMENT 2 ===================== */
+    .amazon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .amazon-card {
+      background: #fafafa;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .amazon-card.highlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #333;
+    }
+
+    .amazon-card img {
+      height: 140px;
+      object-fit: cover;
+    }
+
+    /* ===================== ASSIGNMENT 3 ===================== */
+    .instagram-profile {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .insta-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* ===================== ASSIGNMENT 4 ===================== */
+    .youtube-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .youtube-card p {
+      font-size: 14px;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* ===================== ASSIGNMENT 5 ===================== */
+    .netflix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .netflix-grid .feature {
+      grid-column: span 2;
+    }
+
+    /* ===================== ASSIGNMENT 6 ===================== */
+    .spotify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+    }
+
+    .spotify-card {
+      text-align: center;
+      background: linear-gradient(120deg, #1db954, #1ed760);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .spotify-card img {
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 8px auto;
+    }
+
+    /* ===================== ASSIGNMENT 7 ===================== */
+    .whatsapp-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      height: 280px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .whatsapp-chat {
+      display: grid;
+      grid-template-rows: 50px 1fr 50px;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .whatsapp-header {
+      background: #25d366;
+      color: white;
+      padding: 10px;
+    }
+
+    /* ===================== ASSIGNMENT 8 ===================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 15px;
+    }
+
+    .dashboard-card {
+      background: linear-gradient(135deg, #84fab0, #8fd3f4);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      color: #1e293b;
+      font-weight: bold;
+    }
+
+    /* ===================== ASSIGNMENT 9 ===================== */
+    .comparison-px, .comparison-fr {
+      display: grid;
+      gap: 10px;
+    }
+
+    .comparison-px {
+      grid-template-columns: 100px 100px 100px;
+    }
+
+    .comparison-fr {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .box {
+      background: linear-gradient(135deg, #fdcbf1, #e6dee9);
+      padding: 20px;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    /* ===================== ASSIGNMENT 10 ===================== */
+    .creativity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .creativity-card {
+      background: linear-gradient(135deg, #fddb92, #d1fdff);
+      padding: 16px;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ASSIGNMENT 1: GOOGLE-STYLE SEARCH -->
+<section>
+  <h2>Assignment 1: Google‑Style Search</h2>
+  <div class="google-grid">
+    <div class="top">
+      <div>MySearch</div>
+      <div>Gmail</div>
+      <div>Images</div>
+      <div>Sign In</div>
+    </div>
+
+    <div class="center">
+      <h1>MySearch</h1>
+      <div class="search-box">
+        <input type="text" placeholder="Search or type URL">
+        <button>Search</button>
+      </div>
+    </div>
+
+    <div class="footer">India</div>
+  </div>
+</section>
+
+<!-- ASSIGNMENT 2: AMAZON-STYLE GRID -->
+<section>
+  <h2>Assignment 2: Amazon‑Style Grid</h2>
+  <div class="amazon-grid">
+    <div class="amazon-card">
+      <img src="https://picsum.photos/200/140?random=1" alt="Product 1">
+      Laptop – ₹55,000
+    </div>
+    <div class="amazon-card highlight">
+      <img src="https://picsum.photos/300/140?random=2" alt="Product Hot">
+      Featured Phone – ₹18,999
+    </div>
+    <div class="amazon-card">
+      <img src="https://picsum.photos/200/140?random=3" alt="Product 3">
+      Wireless Headphones – ₹2,999
+    </div>
+    <div class="amazon-card">
+      <img src="https://picsum.photos/200/140?random=4" alt="Product 4">
+      Camera – ₹35,000
+    </div>
+    <div class="amazon-card">
+      <img src="https://picsum.photos/200/140?random=5" alt="Product 5">
+      Keyboard – ₹799
+    </div>
+  </div>
+</section>
+
+<!-- ASSIGNMENT 3: INSTAGRAM PROFILE -->
+<section>
+  <h2>Assignment 3: Instagram‑Style</h2>
+  <div class="instagram-profile">
+    <img src="https://picsum.photos/100?random=6" alt="Profile">
+    <div>
+      <h3>John Doe</h3>
+      <p>500 posts • 1.2k followers • 180 following</p>
+    </div>
+  </div>
+  <div class="insta-photos">
+    <img src="https://picsum.photos/150?random=7">
+    <img src="https://picsum.photos/150?random=8">
+    <img src="https://picsum.photos/150?random=9">
+    <img src="https://picsum.photos/150?random=10">
+    <img src="https://picsum.photos/150?random=11">
+    <img src="https://picsum.photos/150?random=12">
+  </div>
+</section>
+
+<!-- ASSIGNMENT 4: YOUTUBE GRID -->
+<section>
+  <h2>Assignment 4: YouTube‑Style Grid</h2>
+  <div class="youtube-grid">
+    <div class="youtube-card"><img src="https://picsum.photos/200/120?random=13"><p>Video 1</p></div>
+    <div class="youtube-card"><img src="https://picsum.photos/200/120?random=14"><p>Video 2</p></div>
+    <div class="youtube-card"><img src="https://picsum.photos/200/120?random=15"><p>Video 3</p></div>
+    <div class="youtube-card"><img src="https://picsum.photos/200/120?random=16"><p>Video 4</p></div>
+  </div>
+</section>
+
+<!-- ASSIGNMENT 5: NETFLIX GRID -->
+<section>
+  <h2>Assignment 5: Netflix‑Style Grid</h2>
+  <div class="netflix-grid">
+    <img src="https://picsum.photos/120/180?random=17">
+    <img src="https://picsum.photos/120/180?random=18">
+    <img class="feature" src="https://picsum.photos/250/180?random=19">
+    <img src="https://picsum.photos/120/180?random=20">
+    <img src="https://picsum.photos/120/180?random=21">
+  </div>
+</section>
+
+<!-- ASSIGNMENT 6: SPOTIFY GRID -->
+<section>
+  <h2>Assignment 6: Spotify‑Style Grid</h2>
+  <div class="spotify-grid">
+    <div class="spotify-card"><img src="https://picsum.photos/80?random=22"> Playlist 1</div>
+    <div class="spotify-card"><img src="https://picsum.photos/80?random=23"> Playlist 2</div>
+    <div class="spotify-card"><img src="https://picsum.photos/80?random=24"> Playlist 3</div>
+    <div class="spotify-card"><img src="https://picsum.photos/80?random=25"> Playlist 4</div>
+    <div class="spotify-card"><img src="https://picsum.photos/80?random=26"> Playlist 5</div>
+  </div>
+</section>
+
+<!-- ===================== ASSIGNMENT 7: WHATSAPP WEB-STYLE LAYOUT ===================== -->
+<section>
+    <h2>Assignment 7: WhatsApp Web-Style Grid</h2>
+    <div class="whatsapp-grid">
+      <div class="whatsapp-sidebar">
+        <p style="font-weight:bold;">Contacts</p>
+        <p>Alice</p>
+        <p>Bob</p>
+        <p>Charlie</p>
+        <p>David</p>
+      </div>
+      <div class="whatsapp-chat">
+        <div class="whatsapp-header">Chat with Alice</div>
+        <div class="whatsapp-messages">
+          <p><strong>Alice:</strong> Hi! How are you?</p>
+          <p><strong>You:</strong> I'm good, thanks!</p>
+          <p><strong>Alice:</strong> Did you check the assignment?</p>
+        </div>
+        <input type="text" placeholder="Type a message" style="padding:10px;border-radius:6px;border:1px solid #ccc;">
+      </div>
+    </div>
+  </section>
+  
+  <!-- ===================== ASSIGNMENT 8: ADMIN DASHBOARD (12-COLUMN GRID) ===================== -->
+  <section>
+    <h2>Assignment 8: Admin Dashboard (12-Column Grid)</h2>
+    <div class="dashboard-grid">
+      <div class="dashboard-card" style="grid-column: span 3;">Users</div>
+      <div class="dashboard-card" style="grid-column: span 3;">Orders</div>
+      <div class="dashboard-card" style="grid-column: span 3;">Revenue</div>
+      <div class="dashboard-card" style="grid-column: span 3;">Reports</div>
+      <div class="dashboard-card" style="grid-column: span 4;">Tasks</div>
+      <div class="dashboard-card" style="grid-column: span 4;">Analytics</div>
+      <div class="dashboard-card" style="grid-column: span 4;">Settings</div>
+    </div>
+  </section>
+  
+  <!-- ===================== ASSIGNMENT 9: GRID COMPARISON TASK ===================== -->
+  <section>
+    <h2>Assignment 9: Grid Comparison (px vs fr)</h2>
+    <p>Fixed-width (px) Grid:</p>
+    <div class="comparison-px">
+      <div class="box">Box 1</div>
+      <div class="box">Box 2</div>
+      <div class="box">Box 3</div>
+    </div>
+  
+    <p style="margin-top:15px;">Flexible (fr) Grid:</p>
+    <div class="comparison-fr">
+      <div class="box">Box 1</div>
+      <div class="box">Box 2</div>
+      <div class="box">Box 3</div>
+    </div>
+  </section>
+  
+  <!-- ===================== ASSIGNMENT 10: GRID CREATIVITY CHALLENGE ===================== -->
+  <section>
+    <h2>Assignment 10: Grid Creativity Challenge</h2>
+    <div class="creativity-grid">
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=27" alt="Creative 1">
+        <p>Card 1</p>
+      </div>
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=28" alt="Creative 2">
+        <p>Card 2</p>
+      </div>
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=29" alt="Creative 3">
+        <p>Card 3</p>
+      </div>
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=30" alt="Creative 4">
+        <p>Card 4</p>
+      </div>
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=31" alt="Creative 5">
+        <p>Card 5</p>
+      </div>
+      <div class="creativity-card">
+        <img src="https://picsum.photos/150/100?random=32" alt="Creative 6">
+        <p>Card 6</p>
+      </div>
+    </div>
+  </section>
+  
+
+</body>
+</html>
